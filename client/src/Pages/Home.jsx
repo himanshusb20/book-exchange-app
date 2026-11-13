@@ -32,37 +32,56 @@ const Home = () => {
       <Navbar />
 
       <section className="home-hero">
-        <div className="hero-decoration hero-decoration-one" />
-        <div className="hero-decoration hero-decoration-two" />
         <div className="home-hero-content">
-          <span className="hero-eyebrow">Made for students</span>
-          <h1>Find your next book.<br />Give old stories a new chapter.</h1>
-          <p>Buy, sell and exchange textbooks with fellow students without spending a fortune.</p>
+          <span className="hero-eyebrow"><span aria-hidden="true">✦</span> A student book exchange</span>
+          <h1>Find your next book.<br /><em>Give old stories a new chapter.</em></h1>
+          <p>Discover the books that shaped someone else's story, and find the next one that will shape yours.</p>
           <label className="home-search-box">
             <span aria-hidden="true">⌕</span>
             <input
               type="search"
               placeholder="Search by book title or author..."
+              aria-label="Search books by title or author"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
             />
           </label>
+          <div className="hero-actions">
+            <a className="hero-browse-button" href="#books">Browse the collection <span aria-hidden="true">↘</span></a>
+            <span className="hero-note">Good books deserve another reader.</span>
+          </div>
+        </div>
+
+        <div className="hero-book-art" role="img" aria-label="A selection of books in the BookSwap collection">
+          {books.slice(0, 3).map((book, index) => (
+            <div className={`hero-cover hero-cover-${index + 1}`} key={book.id}>
+              <img src={book.image} alt="" />
+            </div>
+          ))}
+          <div className="hero-art-note">
+            <span>THE BOOKSWAP EDIT</span>
+            <strong>Stories<br />in good hands.</strong>
+          </div>
         </div>
       </section>
 
-      <main className="home-catalog">
-        <div className="catalog-heading">
-          <div>
-            <span className="catalog-kicker">Student marketplace</span>
-            <h2>Explore Books</h2>
-            <p>Your next study companion is waiting.</p>
+      <main className="home-catalog" id="books">
+        <div className="catalog-intro">
+          <div className="catalog-heading">
+            <span className="catalog-kicker">The student bookshelf</span>
+            <h2>Well-read books.<br /><em>Ready for a new home.</em></h2>
+            <p>Browse thoughtful finds from students in your community.</p>
           </div>
-          <span className="books-count">{filteredBooks.length} books found</span>
+          <div className="catalog-aside">
+            <span className="catalog-index">01 / THE COLLECTION</span>
+            <span className="books-count">{filteredBooks.length} books to explore</span>
+          </div>
         </div>
 
         <div className="book-filters">
+          <span className="filter-heading">Refine your search</span>
           <label>
-            <span>Category</span>
+            <span><i aria-hidden="true">01</i> Category</span>
             <select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}>
               <option value="All">All Categories</option>
               {categories.map((category) => <option key={category} value={category}>{category}</option>)}
@@ -70,7 +89,7 @@ const Home = () => {
           </label>
 
           <label>
-            <span>Condition</span>
+            <span><i aria-hidden="true">02</i> Condition</span>
             <select value={selectedCondition} onChange={(event) => setSelectedCondition(event.target.value)}>
               <option value="All">All Conditions</option>
               {conditions.map((condition) => <option key={condition} value={condition}>{condition}</option>)}
@@ -78,7 +97,7 @@ const Home = () => {
           </label>
 
           <label>
-            <span>Price</span>
+            <span><i aria-hidden="true">03</i> Sort by price</span>
             <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
               <option value="default">Default Order</option>
               <option value="low-to-high">Price: Low to High</option>
@@ -93,12 +112,20 @@ const Home = () => {
           </div>
         ) : (
           <div className="no-books">
-            <span aria-hidden="true">📖</span>
+            <span aria-hidden="true">✦</span>
             <h3>No books found</h3>
             <p>Try another title, author, category or condition.</p>
           </div>
         )}
       </main>
+
+      <footer className="home-footer">
+        <a className="footer-brand" href="/" aria-label="BookSwap home">
+          <span className="editorial-brand-mark" aria-hidden="true">b.</span>
+          BookSwap
+        </a>
+        <span>Read it. Love it. Pass it on.</span>
+      </footer>
     </div>
   )
 }

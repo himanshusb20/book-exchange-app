@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import AuthEditorialPanel from "../components/AuthEditorialPanel";
+import "./AuthLayout.css";
 import "./Login.css";
 
 const Login = () => {
@@ -14,7 +17,7 @@ const Login = () => {
 
   const clearMessage = () => setMessage({ type: "", text: "" });
 
-  const handleLogin = (event) => {
+  const handleLogin = async (event) => {
     event.preventDefault();
     setMessage({ type: "", text: "" });
 
@@ -38,21 +41,43 @@ const Login = () => {
     }
 
     setIsLoading(true);
-    window.setTimeout(() => {
-      setIsLoading(false);
-      setMessage({
-        type: "info",
-        text: "Form validated successfully. Real authentication is unavailable because the backend is not connected yet.",
+    try {
+      const response = await axios.post("http://localhost:5000/api/auth/login", {
+        email: email.trim(),
+        password,
       });
-    }, 500);
+
+      const { token, user } = response.data || {};
+      if (typeof token !== "string" || !token || !user) {
+        throw new Error("The server returned an invalid login response. Please try again.");
+      }
+
+      window.localStorage.setItem("bookswapToken", token);
+      window.localStorage.setItem("bookswapUser", JSON.stringify({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      }));
+      navigate("/");
+    } catch (error) {
+      const messageText = error.response?.data?.message
+        || error.message
+        || "Unable to log in. Please try again.";
+      setMessage({ type: "error", text: messageText });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <main className="login-page">
-      <div className="login-decoration login-decoration-blue" aria-hidden="true" />
-      <div className="login-decoration login-decoration-mint" aria-hidden="true" />
+    <main className="auth-page login-page">
+      <AuthEditorialPanel
+        eyebrow="A better kind of bookshelf"
+        title={<>Your next chapter starts <em>here.</em></>}
+        description="Find the books you need, and pass along the ones that have meant something to you."
+      />
 
-      <section className="login-card" aria-labelledby="login-title">
+      <section className="login-card auth-form-panel" aria-labelledby="login-title">
         <button type="button" className="login-brand" onClick={() => navigate("/")}>
           <span className="login-brand-icon" aria-hidden="true">📚</span>
           <span>BookSwap</span>

@@ -1,28 +1,30 @@
 import { useNavigate } from "react-router-dom";
+import "./Navbar.css";
 
 const Navbar = ()=>{
     const navigate = useNavigate();
 
     return (
-        <nav className="flex items-center justify-between border-b bg-white px-8 py-4">
-            <h1 className="text-2xl font-bold text-green-700">
-                BookSwap
-            </h1>
+        <nav className="editorial-navbar" aria-label="Main navigation">
+            <a className="editorial-navbar-brand" href="/" aria-label="BookSwap home">
+                <span className="editorial-brand-mark" aria-hidden="true">b.</span>
+                <span>BookSwap</span>
+            </a>
 
-            <div className="flex items-center gap-6">
-                <a href="#" className="text-gray-700 hover:text-green-700">
+            <div className="editorial-navbar-links">
+                <a href="#books" className="editorial-navbar-link">
                 Browse Books
                 </a>
 
-                <a href="#" className="text-gray-700 hover:text-green-700">
+                <a href="#" className="editorial-navbar-link">
                 Sell a Book
                 </a>
 
                 <button
                     onClick={() => navigate("/login")}
-                    className="rounded-lg bg-green-700 px-5 py-2 text-white hover:bg-green-800"
+                    className="editorial-navbar-action"
                 >
-                Login/Sign-Up
+                Login / Sign Up <span aria-hidden="true">↗</span>
                 </button>
             </div>
         </nav>

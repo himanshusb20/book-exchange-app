@@ -1,1 +1,75 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --color-ivory: #f7f5ef;
+  --color-card: #fffefa;
+  --color-forest: #315e43;
+  --color-forest-deep: #263f33;
+  --color-forest-soft: #e8eee8;
+  --color-terracotta: #a56e43;
+  --color-terracotta-deep: #8f5b38;
+  --color-charcoal: #262c27;
+  --color-muted: #748078;
+  --color-soft-blue: #e8eff3;
+  --color-soft-blue-text: #536d7b;
+  --color-border: #e5e6de;
+  --color-error: #a43e36;
+  --shadow-card: 0 18px 48px rgba(38, 63, 51, .09);
+  --shadow-card-hover: 0 24px 58px rgba(38, 63, 51, .14);
+  --shadow-navbar: 0 4px 18px rgba(38, 63, 51, .055);
+  --radius-card: 14px;
+  --radius-control: 8px;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-ivory);
+}
+
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(165, 110, 67, .55);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(49, 94, 67, .18);
+  color: var(--color-forest-deep);
+}

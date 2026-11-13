@@ -1,68 +1,79 @@
-import {Link, useParams} from 'react-router-dom'
-import {books} from '../data/books'
+import { Link, useParams } from "react-router-dom";
+import { books } from "../data/books";
+import "./BookDetails.css";
 
-const BookDetails = ()=>{
-    const {id} = useParams()
-    const book = books.find((book) => book.id === Number(id))
+const BookDetails = () => {
+  const { id } = useParams();
+  const book = books.find((item) => item.id === Number(id));
 
-    if(!book){
-        return(
-            <div className='mx-auto max-w-4xl p-8'>
-                <h1 className='text-2xl font-bold'>Book not found</h1>
-                <Link to="/" className='mt-4 inline-block text-green-700'>
-                    Back to Home
-                </Link>
-            </div>
-        )
-    }
+  if (!book) {
+    return (
+      <main className="book-details-page">
+        <section className="book-not-found">
+          <span className="details-eyebrow">The BookSwap collection</span>
+          <h1>This story is not on our shelf.</h1>
+          <p>We couldn’t find that book in the current collection.</p>
+          <Link to="/" className="details-back-link">Return to the collection</Link>
+        </section>
+      </main>
+    );
+  }
 
-    return(
-        <div className='mx-auto max-w-4xl px-6 py-12'>
-            <Link to='/' className='text-sm font-medium text-green-700'>
-                Back to books
-            </Link>
+  return (
+    <main className="book-details-page">
+      <div className="details-topbar">
+        <Link to="/" className="details-back-link">Back to books</Link>
+        <span className="details-breadcrumb">BOOKSWAP <i>/</i> BOOK DETAILS</span>
+      </div>
 
-            <div className='mt-6 grid gap-8 rounded-2xl border border-gray-200 p-6 sm:grid-cols-2'>
-                <div className='flex min-h-64 items-center justify-center overflow-hidden rounded-xl bg-green-50'>
-                    {book.image ? (
-                        <img
-                            className='h-full w-full object-cover'
-                            src={book.image}
-                            alt={`${book.title} book cover`}
-                        />
-                    ) : (
-                        <span className='text-8xl' aria-hidden='true'>📚</span>
-                    )}
-                </div>
-
-                <div>
-                    <p className='text-sm font-medium text-green-700'>
-                        {book.category}
-                    </p>
-
-                    <h1 className='mt-2 text-3xl font-bold text-gray-900'>
-                        {book.title}
-                    </h1>
-
-                    <p className='mt-3 text-gray-600'>by {book.author}</p>
-
-                    <p className='mt-6 text-gray-600'>
-                        Condition: {book.condition}
-                    </p>
-
-                    <p className='mt-4 text-2xl font-bold text-green-700'>
-                        ₹{book.price}
-                    </p>
-
-                    <button className='mt-6 w-full rounded-lg bg-green-700 px-5 py-3 font-medium text-white hover:bg-green-800'>
-                        Contact Seller
-                    </button>
-
-                </div>
-            </div>
+      <article className="book-details-layout">
+        <div className="details-cover-stage">
+          <span className="details-cover-label">A BOOKSWAP FIND</span>
+          <div className="details-cover-frame">
+            {book.image ? (
+              <img src={book.image} alt={`${book.title} book cover`} />
+            ) : (
+              <div className="details-cover-fallback" aria-label="Book cover unavailable">
+                <span aria-hidden="true">✦</span>
+                <strong>{book.title}</strong>
+                <small>BOOKSWAP EDITION</small>
+              </div>
+            )}
+          </div>
+          <span className="details-cover-caption">Good books deserve another reader.</span>
         </div>
-    )
 
-}
+        <div className="details-information">
+          <span className="details-eyebrow">{book.category}</span>
+          <h1>{book.title}</h1>
+          <p className="details-author">by <span>{book.author}</span></p>
 
-export default BookDetails
+          <div className="details-rule" />
+
+          <div className="details-meta">
+            <div>
+              <span className="details-meta-label">Condition</span>
+              <strong className="details-condition">{book.condition}</strong>
+            </div>
+            <div>
+              <span className="details-meta-label">Category</span>
+              <strong>{book.category}</strong>
+            </div>
+          </div>
+
+          <div className="details-price-block">
+            <span className="details-meta-label">Asking price</span>
+            <strong>₹{book.price}</strong>
+          </div>
+
+          <button className="book-details-contact">
+            Contact Seller <span aria-hidden="true">↗</span>
+          </button>
+          <p className="details-note">A pre-loved book, ready to be read again.</p>
+        </div>
+      </article>
+    </main>
+  );
+};
+
+export default BookDetails;

@@ -1,5 +1,7 @@
 ﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import AuthEditorialPanel from "../components/AuthEditorialPanel";
+import "./AuthLayout.css";
 import "./Register.css";
 
 const Register = () => {
@@ -59,8 +61,14 @@ const Register = () => {
   };
 
   return (
-    <main className="register-page">
-      <section className="register-card" aria-labelledby="register-title">
+    <main className="auth-page register-page">
+      <AuthEditorialPanel
+        eyebrow="Join the reading circle"
+        title={<>Make room for <em>another story.</em></>}
+        description="Create your account and discover a more thoughtful way to find and share books."
+      />
+
+      <section className="register-card auth-form-panel" aria-labelledby="register-title">
         <button type="button" className="register-brand" onClick={() => navigate("/")}>
           <span aria-hidden="true">📚</span> BookSwap
         </button>
