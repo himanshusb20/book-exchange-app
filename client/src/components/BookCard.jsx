@@ -6,13 +6,16 @@ const BookCard = ({ book }) => {
   const [imageFailed, setImageFailed] = useState(false);
   const condition = book.condition || "Condition not listed";
   const conditionClass = condition.toLowerCase().replaceAll(" ", "-");
+  const bookId = book._id || book.id;
+  const availability = book.status || "Available";
+  const availabilityClass = availability.toLowerCase();
   const hasImage = Boolean(book.image) && !imageFailed;
 
   return (
     <article className="book-card">
       <Link
         className="book-card-cover-link"
-        to={`/books/${book.id}`}
+        to={`/books/${bookId}`}
         aria-label={`View details for ${book.title}`}
       >
         <div className={`book-cover-wrap ${!hasImage ? "has-cover-fallback" : ""}`}>
@@ -35,6 +38,9 @@ const BookCard = ({ book }) => {
           <span className={`book-condition book-condition-${conditionClass}`}>
             {condition}
           </span>
+          <span className={`book-availability book-availability-${availabilityClass}`}>
+            {availability}
+          </span>
         </div>
       </Link>
 
@@ -44,7 +50,7 @@ const BookCard = ({ book }) => {
         <p className="book-author">by {book.author}</p>
         <div className="book-card-footer">
           <strong className="book-price">₹{book.price}</strong>
-          <Link className="book-details-button" to={`/books/${book.id}`}>
+          <Link className="book-details-button" to={`/books/${bookId}`}>
             View Details <span aria-hidden="true">↗</span>
           </Link>
         </div>

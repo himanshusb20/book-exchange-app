@@ -42,6 +42,12 @@ const bookSchema = new mongoose.Schema(
       required: [true, "Exchange option is required"],
       enum: ["Sell", "Exchange", "Both"],
     },
+    status: {
+      type: String,
+      enum: ["Available", "Requested", "Reserved", "Sold", "Exchanged"],
+      default: "Available",
+      index: true,
+    },
     image: {
       type: String,
       default: "",

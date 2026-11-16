@@ -5,6 +5,8 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const bookRoutes = require("./routes/bookRoutes");
+const requestRoutes = require("./routes/requestRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -14,6 +16,8 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/books", bookRoutes);
+app.use("/api/requests", requestRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 app.get("/", (request, response) => {
   response.send("Welcome to BookSwap Backend!");
@@ -22,9 +26,13 @@ app.get("/", (request, response) => {
 const startServer = async () => {
   await connectDB();
 
-  app.listen(PORT, () => {
+  return app.listen(PORT, () => {
     console.log(`BookSwap backend is running on http://localhost:${PORT}`);
   });
 };
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = { app, startServer };

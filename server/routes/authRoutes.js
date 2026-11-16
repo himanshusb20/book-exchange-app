@@ -75,7 +75,7 @@ router.post("/reset-password/:token", async (request, response) => {
           passwordResetExpiresAt: 1,
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!user) {

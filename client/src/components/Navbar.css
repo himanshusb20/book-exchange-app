@@ -105,6 +105,20 @@
   transition: transform 160ms ease;
 }
 
+.editorial-dashboard-link { display: inline-flex; align-items: center; gap: 7px; }
+.editorial-unread-count {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--color-terracotta);
+  color: white;
+  font-size: 10px;
+  line-height: 1;
+}
+
 .editorial-navbar-action:hover span { transform: translate(2px, -2px); }
 
 .editorial-navbar :focus-visible {

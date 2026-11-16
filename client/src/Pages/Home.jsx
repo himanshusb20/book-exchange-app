@@ -1,14 +1,42 @@
 import Navbar from '../components/Navbar.jsx'
 import BookCard from '../components/BookCard.jsx'
-import { books } from '../data/books.js'
-import { useState } from 'react'
+import { books as featuredBooks } from '../data/books.js'
+import { useEffect, useState } from 'react'
+import api from '../services/api.js'
 import './Home.css'
 
 const Home = () => {
+  const [books, setBooks] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [selectedCondition, setSelectedCondition] = useState("All")
   const [sortOrder, setSortOrder] = useState("default")
+
+  const loadBooks = async () => {
+    setIsLoading(true)
+    setLoadError('')
+    try {
+      const response = await api.get('/books')
+      setBooks(response.data.books || [])
+    } catch (error) {
+      setLoadError(error.response?.data?.message || 'Unable to load books. Please try again.')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    let active = true
+    api.get('/books')
+      .then((response) => { if (active) setBooks(response.data.books || []) })
+      .catch((error) => {
+        if (active) setLoadError(error.response?.data?.message || 'Unable to load books. Please try again.')
+      })
+      .finally(() => { if (active) setIsLoading(false) })
+    return () => { active = false }
+  }, [])
 
   const categories = [...new Set(books.map((book) => book.category))]
   const conditions = [...new Set(books.map((book) => book.condition))]
@@ -24,7 +52,7 @@ const Home = () => {
     .sort((a, b) => {
       if (sortOrder === "low-to-high") return a.price - b.price
       if (sortOrder === "high-to-low") return b.price - a.price
-      return a.id - b.id
+      return new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
     })
 
   return (
@@ -53,7 +81,7 @@ const Home = () => {
         </div>
 
         <div className="hero-book-art" role="img" aria-label="A selection of books in the BookSwap collection">
-          {books.slice(0, 3).map((book, index) => (
+          {featuredBooks.slice(0, 3).map((book, index) => (
             <div className={`hero-cover hero-cover-${index + 1}`} key={book.id}>
               <img src={book.image} alt="" />
             </div>
@@ -106,9 +134,16 @@ const Home = () => {
           </label>
         </div>
 
-        {filteredBooks.length > 0 ? (
+        {isLoading ? (
+          <div className="catalog-feedback" role="status">Loading book listings…</div>
+        ) : loadError ? (
+          <div className="catalog-feedback catalog-feedback-error" role="alert">
+            <p>{loadError}</p>
+            <button type="button" onClick={loadBooks}>Try again</button>
+          </div>
+        ) : filteredBooks.length > 0 ? (
           <div className="books-grid">
-            {filteredBooks.map((book) => <BookCard key={book.id} book={book} />)}
+            {filteredBooks.map((book) => <BookCard key={book._id || book.id} book={book} />)}
           </div>
         ) : (
           <div className="no-books">

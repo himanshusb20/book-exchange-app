@@ -79,6 +79,28 @@
 .book-condition-good { background: #f6eedc; color: #836035; }
 .book-condition-used { background: #f4e7de; color: #885a3e; }
 
+.book-availability {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 254, 250, .85);
+  border-radius: 999px;
+  background: #fffefa;
+  color: #315e43;
+  font-size: 9px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-availability-requested,
+.book-availability-reserved { color: #8f5b38; }
+.book-availability-sold,
+.book-availability-exchanged { color: #748078; }
+
 .book-card-content { display: flex; flex: 1; flex-direction: column; padding: 18px 17px 16px; }
 
 .book-category {

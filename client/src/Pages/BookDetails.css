@@ -128,6 +128,15 @@
 .details-condition { align-self: flex-start; padding: 7px 10px; border-radius: 999px; background: var(--color-forest-soft); color: var(--color-forest) !important; }
 .details-price-block { margin-top: 28px; }
 .details-price-block > strong { color: var(--color-forest); font-family: var(--font-heading); font-size: 38px; font-weight: 600; }
+.details-status { align-self: flex-start; color: var(--color-forest) !important; }
+.details-status-requested,
+.details-status-reserved { color: var(--color-terracotta) !important; }
+.details-status-sold,
+.details-status-exchanged { color: var(--color-muted) !important; }
+.details-feedback { margin: 12px 0 0; font-size: 12px; text-align: center; }
+.details-feedback-success { color: var(--color-forest); }
+.details-feedback-error { color: var(--color-error); }
+.book-details-feedback { max-width: 1160px; margin: 32px auto; color: var(--color-muted); text-align: center; }
 
 .book-details-contact {
   display: flex;
@@ -149,6 +158,7 @@
 }
 
 .book-details-contact:hover { transform: translateY(-2px); background: var(--color-terracotta-deep); box-shadow: 0 10px 20px rgba(143, 91, 56, .2); }
+.book-details-contact:disabled { opacity: .58; cursor: not-allowed; transform: none; box-shadow: none; }
 .book-details-contact span { font-size: 16px; }
 .details-note { margin: 14px 0 0; color: var(--color-muted); font-family: var(--font-heading); font-size: 12px; font-style: italic; text-align: center; }
 
