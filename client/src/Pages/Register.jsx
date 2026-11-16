@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import AuthEditorialPanel from "../components/AuthEditorialPanel";
 import "./AuthLayout.css";
 import "./Register.css";
@@ -24,8 +25,10 @@ const Register = () => {
     setMessage({ type: "", text: "" });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isLoading) return;
+
     const { fullName, email, phoneNumber, password, confirmPassword } = formData;
 
     if (!fullName.trim() || !email.trim() || !phoneNumber.trim() || !password || !confirmPassword) {
@@ -51,13 +54,33 @@ const Register = () => {
     }
 
     setIsLoading(true);
-    window.setTimeout(() => {
-      setIsLoading(false);
-      setMessage({
-        type: "info",
-        text: "Form validated successfully. Account registration is unavailable because the backend is not connected yet.",
+    try {
+      const response = await axios.post("http://localhost:5000/api/auth/register", {
+        name: fullName.trim(),
+        email: email.trim(),
+        password,
       });
-    }, 500);
+
+      setMessage({
+        type: "success",
+        text: response.data?.message || "Your BookSwap account was created successfully.",
+      });
+      setFormData({
+        fullName: "",
+        email: "",
+        phoneNumber: "",
+        password: "",
+        confirmPassword: "",
+      });
+    } catch (error) {
+      const messageText = error.response?.data?.message
+        || (error.request
+          ? "Unable to reach the server. Please make sure the backend is running."
+          : "Unable to create your account. Please try again.");
+      setMessage({ type: "error", text: messageText });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
