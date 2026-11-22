@@ -2,7 +2,7 @@ import Navbar from '../components/Navbar.jsx'
 import BookCard from '../components/BookCard.jsx'
 import { books as featuredBooks } from '../data/books.js'
 import { useEffect, useState } from 'react'
-import api from '../services/api.js'
+import api, { getAssetUrl } from '../services/api.js'
 import './Home.css'
 
 const Home = () => {
@@ -83,7 +83,7 @@ const Home = () => {
         <div className="hero-book-art" role="img" aria-label="A selection of books in the BookSwap collection">
           {featuredBooks.slice(0, 3).map((book, index) => (
             <div className={`hero-cover hero-cover-${index + 1}`} key={book.id}>
-              <img src={book.image} alt="" />
+              <img src={getAssetUrl(book.image)} alt="" />
             </div>
           ))}
           <div className="hero-art-note">

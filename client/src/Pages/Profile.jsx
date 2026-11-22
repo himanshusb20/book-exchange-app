@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import api from "../services/api";
+import api, { getAssetUrl } from "../services/api";
 import "./Dashboard.css";
 import "./Profile.css";
 
@@ -245,7 +245,7 @@ const Profile = () => {
                 <div className="profile-avatar">
                   {profile.profilePhotoUrl && !profilePhotoFailed ? (
                     <img
-                      src={profile.profilePhotoUrl}
+                      src={getAssetUrl(profile.profilePhotoUrl)}
                       alt={`${profile.name}'s profile`}
                       onError={() => setProfilePhotoFailed(true)}
                     />
@@ -269,7 +269,7 @@ const Profile = () => {
                         <img src={photoPreview} alt="Selected profile photo preview" />
                       ) : profile.profilePhotoUrl && !profilePhotoFailed ? (
                         <img
-                          src={profile.profilePhotoUrl}
+                          src={getAssetUrl(profile.profilePhotoUrl)}
                           alt={`${profile.name}'s current profile photo`}
                           onError={() => setProfilePhotoFailed(true)}
                         />

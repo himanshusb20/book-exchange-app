@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import api from "../services/api";
+import api, { getAssetUrl } from "../services/api";
 import "./BookDetails.css";
 
 const BookDetails = () => {
@@ -94,7 +94,7 @@ const BookDetails = () => {
           <span className="details-cover-label">A BOOKSWAP FIND</span>
           <div className="details-cover-frame">
             {book.image ? (
-              <img src={book.image} alt={`${book.title} book cover`} />
+              <img src={getAssetUrl(book.image)} alt={`${book.title} book cover`} />
             ) : (
               <div className="details-cover-fallback" aria-label="Book cover unavailable">
                 <span aria-hidden="true">✦</span>

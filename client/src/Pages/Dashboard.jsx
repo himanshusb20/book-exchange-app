@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import api from "../services/api";
+import api, { getAssetUrl } from "../services/api";
 import "./Dashboard.css";
 
 const tabs = [
@@ -92,7 +92,7 @@ const Dashboard = () => {
   const renderBook = (book) => (
     <article className="dashboard-row" key={book._id}>
       <div className="dashboard-row-main">
-        {book.image ? <img className="dashboard-thumbnail" src={book.image} alt="" /> : <div className="dashboard-thumbnail dashboard-thumbnail-empty" aria-hidden="true">b.</div>}
+        {book.image ? <img className="dashboard-thumbnail" src={getAssetUrl(book.image)} alt="" /> : <div className="dashboard-thumbnail dashboard-thumbnail-empty" aria-hidden="true">b.</div>}
         <div className="dashboard-row-copy">
           <Link to={`/books/${book._id}`} className="dashboard-row-title">{book.title}</Link>
           <span>{book.author} · {book.category}</span>

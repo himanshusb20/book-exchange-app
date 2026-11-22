@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { getAssetUrl } from "../services/api";
 import "./BookCard.css";
 
 const BookCard = ({ book }) => {
@@ -22,7 +23,7 @@ const BookCard = ({ book }) => {
           {hasImage ? (
             <img
               className="book-cover"
-              src={book.image}
+              src={getAssetUrl(book.image)}
               alt={`${book.title} book cover`}
               loading="lazy"
               onError={() => setImageFailed(true)}

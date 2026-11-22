@@ -1,62 +1,57 @@
 const { randomUUID } = require("node:crypto");
-const cloudinary = require("cloudinary").v2;
+const fs = require("node:fs/promises");
+const path = require("node:path");
 
-const getCloudinary = () => {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+const uploadDirectory = path.resolve(__dirname, "..", "uploads");
+const imageExtensions = new Map([
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/webp", "webp"],
+]);
 
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error("Cloudinary configuration is incomplete");
+const uploadImage = async (file, folder) => {
+  const extension = imageExtensions.get(file.detectedMime);
+  if (!extension) {
+    throw new Error("Unsupported image format");
   }
 
-  cloudinary.config({
-    cloud_name: cloudName,
-    api_key: apiKey,
-    api_secret: apiSecret,
-    secure: true,
-  });
+  const filename = `${randomUUID()}.${extension}`;
+  const folderPath = path.join(uploadDirectory, folder);
+  await fs.mkdir(folderPath, { recursive: true });
+  await fs.writeFile(path.join(folderPath, filename), file.buffer, { flag: "wx" });
 
-  return cloudinary;
+  return {
+    secureUrl: `/uploads/${folder}/${filename}`,
+    publicId: `local:${folder}/${filename}`,
+  };
 };
 
-const uploadImage = (file, folder) => new Promise((resolve, reject) => {
-  const service = getCloudinary();
-  const stream = service.uploader.upload_stream(
-    {
-      folder,
-      public_id: randomUUID(),
-      resource_type: "image",
-      allowed_formats: ["jpg", "jpeg", "png", "webp"],
-      transformation: [{ width: 1600, height: 1600, crop: "limit" }],
-    },
-    (error, result) => {
-      if (error) {
-        return reject(error);
-      }
-
-      if (!result?.secure_url || !result?.public_id) {
-        return reject(new Error("Cloudinary did not return a valid image result"));
-      }
-
-      return resolve({ secureUrl: result.secure_url, publicId: result.public_id });
-    }
-  );
-
-  stream.end(file.buffer);
-});
-
-const uploadBookImage = (file) => uploadImage(file, "bookswap/books");
-const uploadProfilePhoto = (file) => uploadImage(file, "bookswap/profiles");
+const uploadBookImage = (file) => uploadImage(file, "books");
+const uploadProfilePhoto = (file) => uploadImage(file, "profiles");
 
 const deleteBookImage = async (publicId) => {
-  const service = getCloudinary();
-  const result = await service.uploader.destroy(publicId, { resource_type: "image" });
-  if (result.result !== "ok" && result.result !== "not found") {
-    throw new Error("Cloudinary image cleanup failed");
+  const match = /^local:(books|profiles)\/([a-f\d-]+\.(?:jpg|jpeg|png|webp))$/i.exec(publicId || "");
+  if (!match) return;
+
+  const imagePath = path.resolve(uploadDirectory, match[1], match[2]);
+  const relativePath = path.relative(uploadDirectory, imagePath);
+  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+    throw new Error("Invalid local image reference");
+  }
+
+  try {
+    await fs.unlink(imagePath);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
   }
 };
 
 const deleteProfilePhoto = deleteBookImage;
 
-module.exports = { deleteBookImage, deleteProfilePhoto, uploadBookImage, uploadProfilePhoto };
+module.exports = {
+  deleteBookImage,
+  deleteProfilePhoto,
+  uploadBookImage,
+  uploadProfilePhoto,
+  uploadDirectory,
+};

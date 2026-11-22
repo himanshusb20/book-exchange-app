@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import api from "../services/api";
+import api, { getAssetUrl } from "../services/api";
 import "./TransactionHistory.css";
 
 const filters = [
@@ -100,7 +100,7 @@ const TransactionHistory = () => {
             {visibleTransactions.map((transaction) => (
               <article className="transaction-card" key={transaction.id}>
                 {transaction.book.image
-                  ? <img className="transaction-book-image" src={transaction.book.image} alt="" />
+                  ? <img className="transaction-book-image" src={getAssetUrl(transaction.book.image)} alt="" />
                   : <div className="transaction-book-image transaction-book-placeholder" aria-hidden="true">b.</div>}
                 <div className="transaction-book-details">
                   <span className="transaction-type">{transaction.transactionType}</span>
