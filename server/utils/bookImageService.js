@@ -20,11 +20,11 @@ const getCloudinary = () => {
   return cloudinary;
 };
 
-const uploadBookImage = (file) => new Promise((resolve, reject) => {
+const uploadImage = (file, folder) => new Promise((resolve, reject) => {
   const service = getCloudinary();
   const stream = service.uploader.upload_stream(
     {
-      folder: "bookswap/books",
+      folder,
       public_id: randomUUID(),
       resource_type: "image",
       allowed_formats: ["jpg", "jpeg", "png", "webp"],
@@ -46,6 +46,9 @@ const uploadBookImage = (file) => new Promise((resolve, reject) => {
   stream.end(file.buffer);
 });
 
+const uploadBookImage = (file) => uploadImage(file, "bookswap/books");
+const uploadProfilePhoto = (file) => uploadImage(file, "bookswap/profiles");
+
 const deleteBookImage = async (publicId) => {
   const service = getCloudinary();
   const result = await service.uploader.destroy(publicId, { resource_type: "image" });
@@ -54,4 +57,6 @@ const deleteBookImage = async (publicId) => {
   }
 };
 
-module.exports = { uploadBookImage, deleteBookImage };
+const deleteProfilePhoto = deleteBookImage;
+
+module.exports = { deleteBookImage, deleteProfilePhoto, uploadBookImage, uploadProfilePhoto };

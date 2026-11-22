@@ -15,6 +15,22 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
+    phone: {
+      type: String,
+      default: "",
+      trim: true,
+      maxlength: [25, "Phone number must be 25 characters or fewer"],
+    },
+    profilePhotoUrl: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    profilePhotoPublicId: {
+      type: String,
+      default: null,
+      select: false,
+    },
     password: {
       type: String,
       required: [true, "Password is required"],

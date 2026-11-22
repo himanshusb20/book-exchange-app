@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
 import AuthEditorialPanel from "../components/AuthEditorialPanel";
+import api from "../services/api";
 import "./AuthLayout.css";
 import "./ForgotPassword.css";
 
@@ -27,10 +27,10 @@ const ForgotPassword = () => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post("http://localhost:5000/api/auth/forgot-password", {
+      const response = await api.post("/auth/forgot-password", {
         email: email.trim(),
       });
-      setMessage({ type: "success", text: response.data.message });
+      setMessage({ type: "info", text: response.data.message });
     } catch (error) {
       setMessage({
         type: "error",

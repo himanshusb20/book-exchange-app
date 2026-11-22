@@ -21,10 +21,10 @@
   align-items: center;
   gap: 10px;
   color: var(--color-forest-deep);
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -.055em;
+  font-weight: var(--weight-bold);
+  letter-spacing: -.02em;
   text-decoration: none;
 }
 
@@ -39,7 +39,7 @@
   color: var(--color-ivory);
   font-family: var(--font-body);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: var(--weight-bold);
   letter-spacing: -.08em;
 }
 
@@ -53,8 +53,8 @@
   position: relative;
   padding: 12px 0;
   color: var(--color-muted);
-  font-size: 13px;
-  font-weight: 650;
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
   text-decoration: none;
   transition: color 160ms ease;
 }
@@ -87,8 +87,8 @@
   border-radius: var(--radius-control);
   background: var(--color-terracotta);
   color: var(--color-card);
-  font-size: 12px;
-  font-weight: 750;
+  font-size: var(--text-button);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
   transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
@@ -115,7 +115,7 @@
   border-radius: 999px;
   background: var(--color-terracotta);
   color: white;
-  font-size: 10px;
+  font-size: var(--text-metadata);
   line-height: 1;
 }
 
@@ -135,8 +135,8 @@
 
   .editorial-navbar-brand { font-size: 21px; }
   .editorial-navbar-links { gap: 18px; }
-  .editorial-navbar-link { font-size: 12px; }
-  .editorial-navbar-action { min-height: 39px; padding: 0 13px; font-size: 11px; }
+  .editorial-navbar-link { font-size: var(--text-metadata); }
+  .editorial-navbar-action { min-height: 39px; padding: 0 13px; font-size: var(--text-button); }
 }
 
 @media (max-width: 520px) {
@@ -157,8 +157,8 @@
     gap: 10px;
   }
 
-  .editorial-navbar-link { padding: 8px 0; font-size: 12px; }
-  .editorial-navbar-action { min-height: 36px; gap: 6px; padding: 0 10px; font-size: 11px; }
+  .editorial-navbar-link { padding: 8px 0; font-size: var(--text-metadata); }
+  .editorial-navbar-action { min-height: 36px; gap: 6px; padding: 0 10px; font-size: var(--text-button); }
 }
 
 @media (prefers-reduced-motion: reduce) {

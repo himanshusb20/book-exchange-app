@@ -80,6 +80,47 @@ router.post("/", requireAuth, async (request, response) => {
   }
 });
 
+router.get("/transactions", requireAuth, async (request, response) => {
+  try {
+    const requests = await Request.find({
+      $or: [{ requester: request.user._id }, { owner: request.user._id }],
+    })
+      .populate("book", "title author image status exchangeOption")
+      .populate("requester", "name")
+      .populate("owner", "name")
+      .sort({ createdAt: -1 });
+
+    const transactions = requests.map((item) => {
+      const bookStatus = item.book?.status;
+      const isCompleted = item.status === "accepted" && ["Sold", "Exchanged"].includes(bookStatus);
+
+      return {
+        id: item._id,
+        date: item.createdAt,
+        status: isCompleted ? "completed" : item.status,
+        transactionType: item.book?.exchangeOption === "Sell"
+          ? "Sale"
+          : item.book?.exchangeOption === "Exchange"
+            ? "Exchange"
+            : "Sale or exchange",
+        role: item.requester?._id?.toString() === request.user._id.toString() ? "requester" : "owner",
+        book: {
+          title: item.book?.title || "Book listing unavailable",
+          author: item.book?.author || "",
+          image: item.book?.image || "",
+        },
+        requester: { name: item.requester?.name || "Former member" },
+        owner: { name: item.owner?.name || "Former member" },
+      };
+    });
+
+    return response.status(200).json({ transactions });
+  } catch (error) {
+    console.error("Transaction history fetch failed:", error.code || error.name || "UNKNOWN");
+    return response.status(500).json({ message: "Unable to fetch transaction history" });
+  }
+});
+
 router.get("/sent", requireAuth, async (request, response) => {
   try {
     const requests = await Request.find({ requester: request.user._id })

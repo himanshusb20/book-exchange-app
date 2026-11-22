@@ -27,10 +27,3 @@ Node.js
 Express.js
 MongoDB + Mongoose
 JWT + bcrypt
-
-
-
-hello
-
-
-hello from featuire branch from rutu

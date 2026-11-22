@@ -189,7 +189,10 @@ const Dashboard = () => {
             <h1>{activeTab === "overview" ? `Welcome${user?.name ? `, ${user.name.split(" ")[0]}` : " back"}` : title}</h1>
             <p>Keep track of your books and exchanges in one place.</p>
           </div>
-          <Link className="dashboard-primary-action" to="/books/new"><span aria-hidden="true">＋</span> List a book</Link>
+          <div className="dashboard-heading-actions">
+            <Link className="dashboard-secondary-action" to="/profile">Edit profile</Link>
+            <Link className="dashboard-primary-action" to="/books/new"><span aria-hidden="true">＋</span> List a book</Link>
+          </div>
         </header>
 
         <section className="dashboard-stats" aria-label="Dashboard statistics">

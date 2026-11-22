@@ -4,7 +4,7 @@
 .register-heading { margin-bottom: 25px; }
 .register-form { display: flex; flex-direction: column; }
 .register-field { margin-bottom: 14px; }
-.register-field label { display: block; margin-bottom: 7px; color: var(--color-charcoal); font-size: 12px; font-weight: 700; }
+.register-field label { display: block; margin-bottom: 7px; color: var(--color-charcoal); font-size: var(--text-label); font-weight: var(--weight-medium); }
 
 .register-field input {
   box-sizing: border-box;
@@ -32,12 +32,12 @@
   border: 0;
   background: transparent;
   color: var(--color-terracotta);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
-.register-message { margin: 0 0 15px; padding: 10px 12px; border-radius: 6px; font-size: 13px; line-height: 1.5; }
+.register-message { margin: 0 0 15px; padding: 10px 12px; border-radius: 6px; font-size: var(--text-metadata); line-height: 1.5; }
 .register-message.error { border: 1px solid #efc9c4; background: #fbefed; color: var(--color-error); }
 .register-message.info { border: 1px solid #d3e0e8; background: var(--color-soft-blue); color: var(--color-soft-blue-text); }
 .register-message.success { border: 1px solid #d2e0d1; background: var(--color-forest-soft); color: var(--color-forest); }
@@ -49,16 +49,16 @@
   border-radius: 4px;
   background: var(--color-forest);
   color: #fff;
-  font-size: 14px;
-  font-weight: 750;
+  font-size: var(--text-button);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
   transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .register-submit-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--color-forest-deep); box-shadow: 0 8px 18px rgba(49, 94, 67, .18); }
 .register-submit-button:disabled { cursor: wait; opacity: .68; }
-.register-login-text { margin: 19px 0 12px; font-size: 13px; text-align: center; }
-.register-login-text a { color: var(--color-terracotta); font-weight: 700; text-decoration: none; }
+.register-login-text { margin: 19px 0 12px; font-size: var(--text-metadata); text-align: center; }
+.register-login-text a { color: var(--color-terracotta); font-weight: var(--weight-semibold); text-decoration: none; }
 .register-login-text a:hover { text-decoration: underline; }
-.register-back-home { display: block; margin: 0 auto; border: 0; background: transparent; color: var(--color-muted); font-size: 12px; cursor: pointer; }
+.register-back-home { display: block; margin: 0 auto; border: 0; background: transparent; color: var(--color-muted); font-size: var(--text-metadata); cursor: pointer; }
 .register-back-home:hover { color: var(--color-forest); }

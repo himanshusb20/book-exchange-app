@@ -24,6 +24,7 @@ let cancellableBookId;
 let acceptedRequestId;
 let secondRequestId;
 let cancellableRequestId;
+let cancelledRequestId;
 const suffix = `${Date.now()}-${process.pid}`;
 const password = "TestPass123!";
 
@@ -160,9 +161,16 @@ test("concurrent owner decisions allow only one reservation", async () => {
   assert.deepEqual(decisions.map((item) => item.status).sort(), [200, 409]);
   const accepted = decisions.find((item) => item.status === 200);
   assert.equal(accepted.body.request.status, "accepted");
+  acceptedRequestId = accepted.body.request._id;
 
   const book = await send(`/api/books/${reservedBookId}`);
   assert.equal(book.body.book.status, "Reserved");
+  const completedBook = await send(`/api/books/${reservedBookId}/status`, {
+    method: "PATCH",
+    token: ownerToken,
+    body: { status: "Sold" },
+  });
+  assert.equal(completedBook.status, 200);
   const received = await send("/api/requests/received", { token: ownerToken });
   assert.equal(received.body.requests.filter((item) => item.book._id === reservedBookId && item.status === "accepted").length, 1);
 });
@@ -207,6 +215,7 @@ test("rejecting notifies the buyer; requesters can cancel pending requests", asy
   });
   assert.equal(cancellation.status, 200);
   assert.equal(cancellation.body.request.status, "cancelled");
+  cancelledRequestId = pending.body.request._id;
 
   const bookAfterCancel = await send(`/api/books/${pendingBookId}`);
   assert.equal(bookAfterCancel.body.book.status, "Available");
@@ -216,4 +225,45 @@ test("rejecting notifies the buyer; requesters can cancel pending requests", asy
     token: ownerToken,
   });
   assert.equal(deleteAfterHistory.status, 409);
+});
+
+test("transaction history is authenticated, scoped to the user, and includes request outcomes", async () => {
+  const unauthenticated = await send("/api/requests/transactions");
+  assert.equal(unauthenticated.status, 401);
+
+  const pendingBookId = await createBook(ownerToken, "Transaction Pending Book");
+  const pending = await send("/api/requests", {
+    method: "POST",
+    token: secondBuyerToken,
+    body: { bookId: pendingBookId },
+  });
+  assert.equal(pending.status, 201);
+
+  const buyerHistory = await send("/api/requests/transactions", { token: buyerToken });
+  assert.equal(buyerHistory.status, 200);
+  const ownerHistory = await send("/api/requests/transactions", { token: ownerToken });
+  assert.equal(ownerHistory.status, 200);
+  const completed = ownerHistory.body.transactions.find((item) => item.id === acceptedRequestId);
+  assert.ok(completed);
+  assert.equal(completed.status, "completed");
+  assert.equal(completed.transactionType, "Sale or exchange");
+  assert.equal(completed.book.title, "Request Reservation Book");
+  assert.ok(["Request Buyer", "Second Buyer"].includes(completed.requester.name));
+  assert.equal(completed.owner.name, "Request Owner");
+  assert.equal(completed.role, "owner");
+
+  const ownerTransactions = ownerHistory.body.transactions;
+  assert.ok(ownerTransactions.some((item) => item.id === acceptedRequestId && item.role === "owner"));
+  assert.ok(ownerTransactions.some((item) => item.id === secondRequestId && item.status === "rejected"));
+  assert.ok(ownerTransactions.some((item) => item.id === cancelledRequestId && item.status === "cancelled"));
+  assert.ok(ownerTransactions.some((item) => item.id === pending.body.request._id && item.status === "pending"));
+
+  const buyerIds = buyerHistory.body.transactions.map((item) => item.id);
+  const secondBuyerHistory = await send("/api/requests/transactions", { token: secondBuyerToken });
+  assert.equal(secondBuyerHistory.status, 200);
+  assert.ok(secondBuyerHistory.body.transactions.every((item) => item.requester.name === "Second Buyer" || item.owner.name === "Second Buyer"));
+  assert.ok(buyerIds.every((id) => !secondBuyerHistory.body.transactions.some((item) => item.id === id)));
+
+  assert.ok(buyerHistory.body.transactions.every((item) => item.requester.name === "Request Buyer" || item.owner.name === "Request Buyer"));
+  assert.ok(!buyerIds.includes(pending.body.request._id));
 });

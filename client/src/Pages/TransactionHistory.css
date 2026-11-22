@@ -1,0 +1,48 @@
+.transactions-page { min-height: 100vh; background: var(--color-ivory); }
+.transactions-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 54px 0 84px; }
+.transactions-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+.transactions-heading h1 { margin: 8px 0 0; color: var(--color-charcoal); font-family: var(--font-heading); font-size: var(--text-page-heading); font-weight: var(--weight-bold); line-height: 1.15; }
+.transactions-heading p { margin: 10px 0 0; color: var(--color-muted); font-size: var(--text-body); }
+.transaction-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding: 10px; border: 1px solid var(--color-border); background: var(--color-card); }
+.transaction-filters button { min-height: 38px; padding: 0 13px; border: 1px solid transparent; background: transparent; color: var(--color-muted); font-size: var(--text-label); font-weight: var(--weight-medium); cursor: pointer; }
+.transaction-filters button:hover { color: var(--color-forest); }
+.transaction-filters button.is-active { border-color: var(--color-forest); background: var(--color-forest); color: white; }
+.transaction-list { display: grid; gap: 12px; }
+.transaction-card { display: grid; grid-template-columns: 58px minmax(150px, 1fr) minmax(180px, .8fr) auto; align-items: center; gap: 18px; padding: 18px; border: 1px solid var(--color-border); background: var(--color-card); }
+.transaction-book-image { width: 58px; height: 76px; object-fit: cover; background: var(--color-forest-soft); }
+.transaction-book-placeholder { display: grid; place-items: center; color: var(--color-forest); font-family: var(--font-heading); font-size: 25px; }
+.transaction-book-details { min-width: 0; }
+.transaction-type { color: var(--color-terracotta); font-size: var(--text-metadata); font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: .06em; }
+.transaction-book-details h2 { overflow: hidden; margin: 5px 0 0; color: var(--color-charcoal); font-family: var(--font-heading); font-size: var(--text-card-heading); font-weight: var(--weight-semibold); text-overflow: ellipsis; }
+.transaction-book-details p { margin: 4px 0 0; color: var(--color-muted); font-size: var(--text-metadata); }
+.transaction-participants { display: grid; gap: 8px; margin: 0; }
+.transaction-participants div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; }
+.transaction-participants dt { color: var(--color-muted); font-size: var(--text-metadata); }
+.transaction-participants dd { overflow: hidden; margin: 0; color: var(--color-charcoal); font-size: var(--text-metadata); font-weight: var(--weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+.transaction-meta { display: flex; min-width: 112px; flex-direction: column; align-items: flex-end; gap: 8px; }
+.transaction-status { padding: 6px 9px; border-radius: 999px; background: #eeeee9; color: #747a72; font-size: var(--text-metadata); font-weight: var(--weight-semibold); text-transform: capitalize; }
+.transaction-status-pending { background: #f4eadb; color: #8f5b38; }
+.transaction-status-accepted { background: #e8eff3; color: #536d7b; }
+.transaction-status-completed { background: var(--color-forest-soft); color: var(--color-forest); }
+.transaction-meta time,.transaction-role { color: var(--color-muted); font-size: var(--text-metadata); text-align: right; }
+.transactions-state { padding: 52px 18px; border: 1px solid var(--color-border); background: var(--color-card); color: var(--color-muted); font-size: var(--text-body); text-align: center; }
+.transactions-state > span { display: grid; width: 40px; height: 40px; place-items: center; margin: 0 auto 10px; border-radius: 50%; background: var(--color-forest-soft); color: var(--color-forest); }
+.transactions-state p { margin: 0; }
+.transactions-error { margin: 0 0 14px; padding: 11px 13px; background: #f8e9e5; color: var(--color-error); font-size: var(--text-metadata); }
+@media (max-width: 760px) {
+  .transactions-shell { width: calc(100% - 32px); padding-top: 36px; }
+  .transactions-heading { align-items: flex-start; flex-direction: column; }
+  .transaction-card { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 13px; }
+  .transaction-book-image { width: 52px; height: 68px; }
+  .transaction-participants { grid-column: 2 / 4; grid-template-columns: 1fr 1fr; }
+  .transaction-meta { grid-column: 1 / 4; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .transaction-meta time,.transaction-role { text-align: left; }
+}
+@media (max-width: 480px) {
+  .transactions-shell { width: calc(100% - 24px); }
+  .transactions-heading h1 { font-size: var(--text-page-heading); }
+  .transaction-filters { gap: 4px; padding: 7px; }
+  .transaction-filters button { min-height: 36px; padding: 0 9px; }
+  .transaction-participants { grid-template-columns: 1fr; }
+  .transaction-participants div { grid-template-columns: 75px minmax(0, 1fr); }
+}

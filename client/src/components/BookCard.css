@@ -54,9 +54,9 @@
 }
 
 .fallback-cover-mark { margin-bottom: auto; color: #e2c18f; font-size: 19px; }
-.fallback-cover-title { max-width: 100%; color: #f7f1e4; font-family: var(--font-heading); font-size: clamp(20px, 2vw, 26px); line-height: 1.08; }
-.fallback-cover-author { margin-top: 9px; color: rgba(247, 241, 228, .75); font-size: 10px; }
-.fallback-cover-brand { margin-top: 22px; color: #e2c18f; font-size: 7px; font-weight: 800; letter-spacing: .16em; }
+.fallback-cover-title { max-width: 100%; color: #f7f1e4; font-family: var(--font-heading); font-size: var(--text-card-heading); font-weight: var(--weight-semibold); line-height: 1.3; }
+.fallback-cover-author { margin-top: 9px; color: rgba(247, 241, 228, .75); font-size: var(--text-metadata); }
+.fallback-cover-brand { margin-top: 22px; color: #e2c18f; font-size: 10px; font-weight: var(--weight-semibold); letter-spacing: .08em; }
 
 .book-condition {
   position: absolute;
@@ -69,9 +69,8 @@
   background: rgba(255, 254, 250, .96);
   box-shadow: 0 4px 12px rgba(20, 32, 24, .1);
   color: var(--color-forest-deep);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .05em;
+  font-size: var(--text-metadata);
+  font-weight: var(--weight-semibold);
   text-transform: uppercase;
 }
 
@@ -90,8 +89,8 @@
   border-radius: 999px;
   background: #fffefa;
   color: #315e43;
-  font-size: 9px;
-  font-weight: 800;
+  font-size: var(--text-metadata);
+  font-weight: var(--weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -112,9 +111,9 @@
   border-radius: 3px;
   background: var(--color-soft-blue);
   color: var(--color-soft-blue-text);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .1em;
+  font-size: var(--text-metadata);
+  font-weight: var(--weight-semibold);
+  letter-spacing: .04em;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -127,8 +126,8 @@
   margin: 0;
   color: var(--color-charcoal);
   font-family: var(--font-heading);
-  font-size: 19px;
-  font-weight: 600;
+  font-size: var(--text-card-heading);
+  font-weight: var(--weight-semibold);
   line-height: 1.25;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -140,7 +139,7 @@
   overflow: hidden;
   margin: 7px 0 16px;
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-metadata);
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -156,7 +155,7 @@
   border-top: 1px solid var(--color-border);
 }
 
-.book-price { color: var(--color-forest); font-size: 16px; font-weight: 800; }
+.book-price { color: var(--color-forest); font-size: 16px; font-weight: var(--weight-bold); }
 
 .book-details-button {
   display: inline-flex;
@@ -169,8 +168,8 @@
   border-radius: 4px;
   background: var(--color-forest);
   color: white;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: var(--text-button);
+  font-weight: var(--weight-semibold);
   text-decoration: none;
   transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
 }
@@ -187,9 +186,9 @@
   .book-card-cover-link { display: flex; min-width: 0; }
   .book-cover-wrap { width: 100%; height: auto; min-height: 205px; }
   .book-card-content { min-width: 0; padding: 14px 12px 12px; }
-  .book-card h3 { min-height: 0; font-size: 17px; }
+  .book-card h3 { min-height: 0; font-size: var(--text-card-heading); }
   .book-author { min-height: 0; margin-bottom: 12px; }
-  .book-price { font-size: 14px; }
+  .book-price { font-size: var(--text-metadata); }
   .book-details-button { min-height: 32px; padding: 0 8px; }
 }
 

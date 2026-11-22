@@ -20,13 +20,33 @@
   --shadow-navbar: 0 4px 18px rgba(38, 63, 51, .055);
   --radius-card: 14px;
   --radius-control: 8px;
-  --font-heading: Georgia, "Times New Roman", serif;
-  --font-body: Inter, "Segoe UI", Arial, sans-serif;
+  --font-primary: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-heading: var(--font-primary);
+  --font-body: var(--font-primary);
+  --font-size-page-title: 32px;
+  --font-size-section-title: 24px;
+  --font-size-card-title: 18px;
+  --font-size-body: 15px;
+  --font-size-label: 14px;
+  --font-size-small: 12px;
+  --text-page-heading: var(--font-size-page-title);
+  --text-section-heading: var(--font-size-section-title);
+  --text-card-heading: var(--font-size-card-title);
+  --text-body: var(--font-size-body);
+  --text-label: var(--font-size-label);
+  --text-button: var(--font-size-label);
+  --text-metadata: var(--font-size-small);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --line-height-body: 1.6;
 }
 
 html {
   min-width: 320px;
   background: var(--color-ivory);
+  font-family: var(--font-primary);
 }
 
 body {
@@ -34,8 +54,9 @@ body {
   background: var(--color-ivory);
   color: var(--color-charcoal);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -47,6 +68,9 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 button,
@@ -54,6 +78,19 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+button {
+  font-size: var(--text-button);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
+
+input,
+select,
+textarea {
+  font-size: var(--text-body);
+  line-height: 1.5;
 }
 
 button,
