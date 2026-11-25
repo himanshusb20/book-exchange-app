@@ -47,6 +47,17 @@ router.get("/profile", requireAuth, async (request, response) => {
   }
 });
 
+const validatePhone = (rawPhone) => {
+  if (typeof rawPhone !== "string") {
+    return { error: "Phone number must be text" };
+  }
+  const phone = rawPhone.trim();
+  if (phone && (!/^\+?[\d\s().-]+$/.test(phone) || phone.replace(/\D/g, "").length < 7 || phone.replace(/\D/g, "").length > 15)) {
+    return { error: "Enter a valid phone number with 7 to 15 digits" };
+  }
+  return { phone };
+};
+
 router.put("/profile", requireAuth, async (request, response) => {
   const body = request.body;
   if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -71,14 +82,11 @@ router.put("/profile", requireAuth, async (request, response) => {
   }
 
   if (Object.hasOwn(body, "phone")) {
-    if (typeof body.phone !== "string") {
-      return response.status(400).json({ message: "Phone number must be text" });
+    const phoneResult = validatePhone(body.phone);
+    if (phoneResult.error) {
+      return response.status(400).json({ message: phoneResult.error });
     }
-    const phone = body.phone.trim();
-    if (phone && (!/^\+?[\d\s().-]+$/.test(phone) || phone.replace(/\D/g, "").length < 7 || phone.replace(/\D/g, "").length > 15)) {
-      return response.status(400).json({ message: "Enter a valid phone number with 7 to 15 digits" });
-    }
-    updates.phone = phone;
+    updates.phone = phoneResult.phone;
   }
 
   if (!Object.keys(updates).length) {
@@ -329,6 +337,7 @@ router.post("/login", async (request, response) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        phone: user.phone || "",
       },
     });
   } catch (error) {
@@ -339,13 +348,17 @@ router.post("/login", async (request, response) => {
 
 router.post("/register", async (request, response) => {
   try {
-    const { name, email, password } = request.body;
+    const { name, email, password, phone } = request.body || {};
 
-    if (!name || !name.trim()) {
+    if (typeof name !== "string" || !name.trim()) {
       return response.status(400).json({ message: "Name is required" });
     }
 
-    if (!email || !email.trim()) {
+    if (name.trim().length > 100) {
+      return response.status(400).json({ message: "Name must be 100 characters or fewer" });
+    }
+
+    if (typeof email !== "string" || !email.trim()) {
       return response.status(400).json({ message: "Email is required" });
     }
 
@@ -354,7 +367,16 @@ router.post("/register", async (request, response) => {
       return response.status(400).json({ message: "Please enter a valid email address" });
     }
 
-    if (!password || password.length < 6) {
+    let validatedPhone = "";
+    if (phone !== undefined && phone !== null && phone !== "") {
+      const phoneResult = validatePhone(phone);
+      if (phoneResult.error) {
+        return response.status(400).json({ message: phoneResult.error });
+      }
+      validatedPhone = phoneResult.phone;
+    }
+
+    if (typeof password !== "string" || password.length < 6) {
       return response.status(400).json({ message: "Password must be at least 6 characters" });
     }
 
@@ -363,7 +385,12 @@ router.post("/register", async (request, response) => {
       return response.status(409).json({ message: "An account with this email already exists" });
     }
 
-    const user = await User.create({ name: name.trim(), email: normalizedEmail, password });
+    const user = await User.create({
+      name: name.trim(),
+      email: normalizedEmail,
+      phone: validatedPhone,
+      password,
+    });
 
     return response.status(201).json({
       message: "User registered successfully",
@@ -371,6 +398,7 @@ router.post("/register", async (request, response) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        phone: user.phone || "",
       },
     });
   } catch (error) {

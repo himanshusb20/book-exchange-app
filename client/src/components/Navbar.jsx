@@ -40,6 +40,7 @@ const Navbar = () => {
                         <Link to="/dashboard" className="editorial-navbar-link editorial-dashboard-link">
                             Dashboard{unreadCount > 0 && <span className="editorial-unread-count">{unreadCount > 99 ? "99+" : unreadCount}</span>}
                         </Link>
+                        <Link to="/wishlist" className="editorial-navbar-link">Wishlist</Link>
                         <Link to="/profile" className="editorial-navbar-link">Profile</Link>
                         <Link to="/transactions" className="editorial-navbar-link">Transactions</Link>
                         <button onClick={handleLogout} className="editorial-navbar-action">Log out</button>

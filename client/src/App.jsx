@@ -9,6 +9,7 @@ import Dashboard from "./Pages/Dashboard";
 import BookForm from "./Pages/BookForm";
 import Profile from "./Pages/Profile";
 import TransactionHistory from "./Pages/TransactionHistory";
+import Wishlist from "./Pages/Wishlist";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/transactions" element={<TransactionHistory />} />
+      <Route path="/wishlist" element={<Wishlist />} />
     </Routes>
   );
 }

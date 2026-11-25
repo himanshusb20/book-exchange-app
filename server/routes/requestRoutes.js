@@ -85,14 +85,25 @@ router.get("/transactions", requireAuth, async (request, response) => {
     const requests = await Request.find({
       $or: [{ requester: request.user._id }, { owner: request.user._id }],
     })
-      .populate("book", "title author image status exchangeOption")
-      .populate("requester", "name")
-      .populate("owner", "name")
+      .populate("book", "title author price image status exchangeOption")
+      .populate("requester", "name email phone")
+      .populate("owner", "name email phone")
       .sort({ createdAt: -1 });
 
     const transactions = requests.map((item) => {
       const bookStatus = item.book?.status;
-      const isCompleted = item.status === "accepted" && ["Sold", "Exchanged"].includes(bookStatus);
+      const isAcceptedOrCompleted = item.status === "accepted";
+      const isCompleted = isAcceptedOrCompleted && ["Sold", "Exchanged"].includes(bookStatus);
+
+      const formatParticipant = (participant) => {
+        if (!participant) return { name: "Former member" };
+        const info = { name: participant.name || "Former member" };
+        if (isAcceptedOrCompleted) {
+          info.email = participant.email || "";
+          info.phone = participant.phone || "";
+        }
+        return info;
+      };
 
       return {
         id: item._id,
@@ -105,12 +116,14 @@ router.get("/transactions", requireAuth, async (request, response) => {
             : "Sale or exchange",
         role: item.requester?._id?.toString() === request.user._id.toString() ? "requester" : "owner",
         book: {
+          id: item.book?._id || null,
           title: item.book?.title || "Book listing unavailable",
           author: item.book?.author || "",
+          price: item.book?.price ?? null,
           image: item.book?.image || "",
         },
-        requester: { name: item.requester?.name || "Former member" },
-        owner: { name: item.owner?.name || "Former member" },
+        requester: formatParticipant(item.requester),
+        owner: formatParticipant(item.owner),
       };
     });
 

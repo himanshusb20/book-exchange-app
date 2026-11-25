@@ -64,6 +64,8 @@ const toPublicBook = (book) => {
   return result;
 };
 
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const getBooks = async (request, response) => {
   try {
     const filter = {};
@@ -76,10 +78,64 @@ const getBooks = async (request, response) => {
       filter.status = { $in: ["Available", "Requested"] };
     }
 
+    if (typeof request.query.search === "string" && request.query.search.trim()) {
+      const pattern = new RegExp(escapeRegex(request.query.search.trim()), "i");
+      filter.$or = [{ title: pattern }, { author: pattern }];
+    }
+
+    if (typeof request.query.category === "string" && request.query.category.trim() && request.query.category !== "All") {
+      filter.category = request.query.category.trim();
+    }
+
+    if (typeof request.query.condition === "string" && request.query.condition.trim() && request.query.condition !== "All") {
+      if (!allowedConditions.has(request.query.condition)) {
+        return response.status(400).json({ message: "Invalid book condition" });
+      }
+      filter.condition = request.query.condition;
+    }
+
+    if (typeof request.query.exchangeOption === "string" && request.query.exchangeOption.trim() && request.query.exchangeOption !== "All") {
+      if (!allowedExchangeOptions.has(request.query.exchangeOption)) {
+        return response.status(400).json({ message: "Invalid exchange option" });
+      }
+      filter.exchangeOption = request.query.exchangeOption;
+    }
+
+    const hasMinPrice = request.query.minPrice !== undefined && request.query.minPrice !== "";
+    const hasMaxPrice = request.query.maxPrice !== undefined && request.query.maxPrice !== "";
+    if (hasMinPrice || hasMaxPrice) {
+      const priceFilter = {};
+      if (hasMinPrice) {
+        const minPrice = Number(request.query.minPrice);
+        if (!Number.isFinite(minPrice) || minPrice < 0) {
+          return response.status(400).json({ message: "Minimum price must be a non-negative number" });
+        }
+        priceFilter.$gte = minPrice;
+      }
+      if (hasMaxPrice) {
+        const maxPrice = Number(request.query.maxPrice);
+        if (!Number.isFinite(maxPrice) || maxPrice < 0) {
+          return response.status(400).json({ message: "Maximum price must be a non-negative number" });
+        }
+        priceFilter.$lte = maxPrice;
+      }
+      if (priceFilter.$gte !== undefined && priceFilter.$lte !== undefined && priceFilter.$gte > priceFilter.$lte) {
+        return response.status(400).json({ message: "Minimum price cannot exceed maximum price" });
+      }
+      filter.price = priceFilter;
+    }
+
+    let sortOption = { createdAt: -1 };
+    if (request.query.sort === "price_asc") {
+      sortOption = { price: 1, createdAt: -1 };
+    } else if (request.query.sort === "price_desc") {
+      sortOption = { price: -1, createdAt: -1 };
+    }
+
     const books = await Book.find(filter)
       .select("-imagePublicId")
       .populate("owner", "name")
-      .sort({ createdAt: -1 });
+      .sort(sortOption);
     return response.status(200).json({ books });
   } catch (error) {
     console.error("Book listing fetch failed:", error.code || error.name || "UNKNOWN");

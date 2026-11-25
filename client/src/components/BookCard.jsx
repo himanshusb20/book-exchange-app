@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { getAssetUrl } from "../services/api";
 import "./BookCard.css";
 
-const BookCard = ({ book }) => {
+const BookCard = ({ book, isWishlisted = false, isWishlistBusy = false, onWishlistToggle }) => {
   const [imageFailed, setImageFailed] = useState(false);
   const condition = book.condition || "Condition not listed";
   const conditionClass = condition.toLowerCase().replaceAll(" ", "-");
@@ -46,7 +46,22 @@ const BookCard = ({ book }) => {
       </Link>
 
       <div className="book-card-content">
-        <span className="book-category">{book.category}</span>
+        <div className="book-card-meta-row">
+          <span className="book-category">{book.category}</span>
+          {onWishlistToggle && (
+            <button
+              type="button"
+              className={`book-wishlist-button ${isWishlisted ? "is-wishlisted" : ""}`}
+              onClick={() => onWishlistToggle(book)}
+              disabled={isWishlistBusy}
+              aria-pressed={isWishlisted}
+              aria-label={isWishlisted ? `Remove ${book.title} from wishlist` : `Save ${book.title} to wishlist`}
+            >
+              <span aria-hidden="true">{isWishlisted ? "♥" : "♡"}</span>
+              <span>{isWishlistBusy ? "Updating…" : isWishlisted ? "Saved" : "Save"}</span>
+            </button>
+          )}
+        </div>
         <h3>{book.title}</h3>
         <p className="book-author">by {book.author}</p>
         <div className="book-card-footer">

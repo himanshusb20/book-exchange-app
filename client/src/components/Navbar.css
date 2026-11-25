@@ -134,7 +134,7 @@
   }
 
   .editorial-navbar-brand { font-size: 21px; }
-  .editorial-navbar-links { gap: 18px; }
+  .editorial-navbar-links { flex-wrap: wrap; justify-content: flex-end; gap: 14px; }
   .editorial-navbar-link { font-size: var(--text-metadata); }
   .editorial-navbar-action { min-height: 39px; padding: 0 13px; font-size: var(--text-button); }
 }
@@ -153,6 +153,7 @@
   .editorial-navbar-links {
     box-sizing: border-box;
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 10px;
   }

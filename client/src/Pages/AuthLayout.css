@@ -181,7 +181,7 @@
   color: var(--color-charcoal);
   font-size: var(--text-label);
   font-weight: var(--weight-medium);
-}
+} 
 
 .auth-form-panel .login-field input,
 .auth-form-panel .register-field input,
